@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Tracker</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+    h1 { text-align: center; }
+    .block { background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+    input, select, button { padding: 8px; margin: 5px; width: calc(100% - 20px); }
+    button { background: #28a745; color: white; border: none; cursor: pointer; }
+    button:hover { background: #218838; }
+    canvas { background: #fff; padding: 10px; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<h1>🏋️‍♂️ Gym Tracker</h1>
+
+<h2>Neuen Eintrag hinzufügen</h2>
+<input type="date" id="datum">
+<select id="kategorie">
+    <option value="Arme/Schulter">Arme/Schulter</option>
+    <option value="Brust">Brust</option>
+    <option value="Rücken">Rücken</option>
+</select>
+<input type="text" id="uebung" placeholder="Übung">
+<input type="number" id="gewicht" placeholder="Gewicht (kg)">
+<input type="number" id="wdh" placeholder="Wiederholungen">
+<button onclick="addEntry()">Speichern</button>
+
+<h2>Deine Fortschritte</h2>
+
+<div id="blocks"></div>
+
+<script>
+    let eintraege = JSON.parse(localStorage.getItem("gymData")) || [];
+
+    const kategorien = ["Arme/Schulter", "Brust", "Rücken"];
+
+    function saveData() {
+        localStorage.setItem("gymData", JSON.stringify(eintraege));
+    }
+
+    function addEntry() {
+        const datum = document.getElementById("datum").value || new Date().toISOString().split("T")[0];
+        const kategorie = document.getElementById("kategorie").value;
+        const uebung = document.getElementById("uebung").value;
+        const gewicht = parseFloat(document.getElementById("gewicht").value);
+        const wdh = parseInt(document.getElementById("wdh").value);
+
+        if (!uebung || !gewicht || !wdh) {
+            alert("Bitte alle Felder ausfüllen!");
+            return;
+        }
+
+        eintraege.push({ datum, kategorie, uebung, gewicht, wdh });
+        saveData();
+        renderBlocks();
+        document.getElementById("uebung").value = "";
+        document.getElementById("gewicht").value = "";
+        document.getElementById("wdh").value = "";
+    }
+
+    function renderBlocks() {
+        const container = document.getElementById("blocks");
+        container.innerHTML = "";
+
+        kategorien.forEach(cat => {
+            const blockDiv = document.createElement("div");
+            blockDiv.className = "block";
+            blockDiv.innerHTML = `<h3>${cat}</h3>`;
+
+            const catEntries = eintraege.filter(e => e.kategorie === cat);
+
+            if (catEntries.length === 0) {
+                blockDiv.innerHTML += "<p>Noch keine Einträge.</p>";
+            } else {
+                // Liste der Einträge
+                catEntries.forEach(e => {
+                    blockDiv.innerHTML += `<p>${e.datum} - ${e.uebung}: ${e.gewicht} kg x ${e.wdh}</p>`;
+                });
+
+                // Diagramm
+                const canvas = document.createElement("canvas");
+                blockDiv.appendChild(canvas);
+
+                const labels = catEntries.map(e => e.datum + " (" + e.uebung + ")");
+                const data = catEntries.map(e => e.gewicht);
+
+                new Chart(canvas, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Gewicht (kg)',
+                            data: data,
+                            borderColor: 'blue',
+                            fill: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: true }
+                        },
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+
+            container.appendChild(blockDiv);
+        });
+    }
+
+    renderBlocks();
+</script>
+
+</body>
+</html>
