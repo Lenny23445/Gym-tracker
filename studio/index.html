@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Mockup</title>
+<meta name="claude:search" content="Klickbares Mockup einer dunklen macOS-App namens Studio zur Steuerung von App-Marketing und App-Kennzahlen. Vier Ansichten: Startseite mit großen Zahlen und TikTok-Formaten, Apps und Zahlen mit Diagrammen, Nacht-Review mit TikTok-Vorschau im Telefonrahmen und ein Slide-Editor mit Ebenen und Inspector. Schwarzes, schlichtes Apple-Pro-App-Design.">
+<style>
+:root{
+  color-scheme:dark;
+  --text:#f5f5f7; --text2:rgba(235,235,245,.62); --text3:rgba(235,235,245,.32); --sep:rgba(255,255,255,.10); --sep2:rgba(255,255,255,.06);
+  --fill:rgba(255,255,255,.09); --fill2:rgba(255,255,255,.04); --ctl:rgba(255,255,255,.09); --ctlOn:rgba(255,255,255,.20);
+  --blue:#0a84ff; --green:#30d158; --greenBg:rgba(48,209,88,.15); --red:#ff453a; --redBg:rgba(255,69,58,.15);
+  --orange:#ff9f0a; --orangeBg:rgba(255,159,10,.15); --grayBg:rgba(235,235,245,.10);
+  --side:#141416; --win:#0b0b0c;
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sf);color:var(--text);-webkit-font-smoothing:antialiased;
+  background:#1b1b1e;font-size:13px;line-height:1.35;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:default}
+.num{font-variant-numeric:tabular-nums}
+
+/* Umschalter über dem Fenster */
+.top{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 0 14px}
+.top .cap{color:var(--text2);font-size:12px}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:9px;padding:2px}
+.seg button{padding:5px 14px;border-radius:7px;font-size:13px;color:var(--text)}
+.seg button.on{background:var(--ctlOn);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.seg.sm button{padding:3px 10px;font-size:12px}
+
+/* Fenster */
+.stagewrap{display:flex;justify-content:center;padding-bottom:30px}
+.stage{width:1280px;height:820px;transform-origin:top center}
+.win{width:1280px;height:820px;background:var(--win);border-radius:26px;overflow:hidden;position:relative;display:flex;
+  box-shadow:0 0 0 .5px rgba(255,255,255,.16),0 0 0 1.5px rgba(0,0,0,.6),0 30px 70px rgba(0,0,0,.55)}
+.side{width:248px;margin:8px 0 8px 8px;background:var(--side);border-radius:18px;border:.5px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;padding:12px 10px;flex:none}
+.lights{display:flex;gap:8px;padding:4px 6px 14px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.15)}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.appsel{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;background:var(--ctl);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.06);margin-bottom:12px}
+.appsel .ic{width:22px;height:22px;border-radius:6px;background:#1c2742;display:grid;place-items:center}
+.appsel .ic span{width:10px;height:10px;border-radius:2px;border:2px solid #7fa6ff}
+.appsel b{font-weight:600;flex:1}
+.appsel svg{color:var(--text2)}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav a{display:flex;align-items:center;gap:9px;padding:5px 9px;border-radius:8px;color:var(--text);text-decoration:none;font-size:13px}
+.nav a svg{width:16px;height:16px;color:var(--blue);flex:none}
+.nav a.on{background:rgba(255,255,255,.10)}
+.nav a .bd{margin-left:auto;color:var(--text2);font-size:12px}
+.nav a .bd.b{background:var(--fill);border-radius:10px;padding:0 7px;color:var(--text)}
+.sh{font-size:11px;font-weight:600;color:var(--text3);padding:14px 9px 4px}
+.acc{display:flex;align-items:center;gap:8px;padding:4px 9px;font-size:13px}
+.dot{width:7px;height:7px;border-radius:50%;background:#34c759;flex:none}
+.dot.y{background:#ff9f0a}.dot.o{background:transparent;box-shadow:inset 0 0 0 1.2px var(--text3)}
+.acc span{margin-left:auto;color:var(--text3);font-size:12px}
+.side .foot{margin-top:auto}
+
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.tb{height:52px;display:flex;align-items:center;padding:0 16px 0 20px;gap:12px;flex:none}
+.tb h1{font-size:15px;font-weight:600}
+.tb .sub{color:var(--text2);font-size:13px}
+.tb .sp{flex:1}
+.cap2{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:var(--ctl);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07);font-size:12.5px;color:var(--text)}
+.cap2 svg{width:15px;height:15px;color:var(--text2)}
+.cap2.ic{width:30px;padding:0;justify-content:center}
+.view{flex:1;min-height:0;display:none}
+.view.on{display:flex}
+
+/* gemeinsame Zeilen */
+.sec{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.02em;text-transform:uppercase;display:flex;align-items:center}
+.sec .more{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400;color:var(--blue);font-size:12px}
+.row{display:flex;align-items:center;gap:10px;min-height:30px;border-bottom:.5px solid var(--sep2)}
+.muted{color:var(--text2)} .faint{color:var(--text3)}
+.pill{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:5px;font-size:11px;font-weight:600}
+.pill.p{background:var(--grayBg);color:rgba(235,235,245,.75)}.pill.k{background:var(--greenBg);color:var(--green)}.pill.v{background:var(--redBg);color:var(--red)}
+.pill.w{background:var(--orangeBg);color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 13px;border-radius:7px;font-size:13px;background:var(--ctl);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07)}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:none;font-weight:500}
+.btn kbd{font-family:var(--sf);font-size:11px;color:var(--text3);margin-left:2px}
+.btn.pri kbd{color:rgba(255,255,255,.7)}
+
+/* ---------- Slides (9:16) ---------- */
+.sl{position:relative;aspect-ratio:9/16;overflow:hidden;container-type:inline-size;background:#1d1e22;border-radius:6px}
+.sl .grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.bg-warm{background:radial-gradient(circle at 28% 22%,rgba(255,222,160,.95) 0,rgba(255,222,160,0) 16%),
+  radial-gradient(circle at 74% 30%,rgba(255,176,96,.7) 0,rgba(255,176,96,0) 12%),
+  radial-gradient(circle at 52% 14%,rgba(255,240,200,.55) 0,rgba(255,240,200,0) 8%),
+  radial-gradient(ellipse at 50% 92%,rgba(150,70,40,.9) 0,rgba(150,70,40,0) 55%),
+  radial-gradient(ellipse at 30% 70%,rgba(200,120,80,.55) 0,rgba(200,120,80,0) 40%),
+  linear-gradient(165deg,#7a4a2c 0%,#4a2b1b 55%,#24150e 100%)}
+.bg-gym{background:radial-gradient(ellipse at 50% -5%,rgba(230,240,255,.55) 0,rgba(230,240,255,0) 35%),
+  radial-gradient(circle at 18% 64%,#0e1014 0,#0e1014 7%,rgba(14,16,20,0) 7.5%),
+  radial-gradient(circle at 82% 64%,#0e1014 0,#0e1014 7%,rgba(14,16,20,0) 7.5%),
+  linear-gradient(180deg,rgba(0,0,0,0) 63.2%,#2a2e35 63.2%,#2a2e35 64.8%,rgba(0,0,0,0) 64.8%),
+  linear-gradient(175deg,#56606e 0%,#2f353e 50%,#16191e 100%)}
+.bg-night{background:radial-gradient(circle at 70% 58%,rgba(255,196,120,.75) 0,rgba(255,196,120,0) 22%),
+  radial-gradient(ellipse at 40% 85%,rgba(40,60,110,.8) 0,rgba(40,60,110,0) 50%),
+  linear-gradient(170deg,#1b2440 0%,#0d1222 60%,#06080f 100%)}
+.bg-cool{background:radial-gradient(circle at 70% 24%,rgba(255,236,214,.95) 0,rgba(255,236,214,0) 24%),
+  radial-gradient(ellipse at 30% 80%,rgba(150,170,200,.8) 0,rgba(150,170,200,0) 55%),
+  linear-gradient(170deg,#c9d4e2 0%,#9aa9bf 55%,#6d7a8f 100%)}
+.bg-mirror{background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.35) 0,rgba(255,255,255,0) 40%),
+  linear-gradient(90deg,#3d3f44 0,#3d3f44 10%,#6b6f77 10%,#6b6f77 90%,#3d3f44 90%),#55585e}
+.bg-coffee{background:radial-gradient(circle at 50% 62%,#2b1a10 0,#2b1a10 16%,#e9ddd0 16.5%,#e9ddd0 20%,rgba(0,0,0,0) 20.5%),
+  radial-gradient(circle at 30% 20%,rgba(255,250,240,.9) 0,rgba(255,250,240,0) 30%),linear-gradient(170deg,#d6c3ad,#9c8268)}
+/* App-Screens (Design dark-blue) */
+.scr{position:absolute;inset:0;background:#0a1324;color:#e8eefc;font-family:var(--sf);padding:7cqw 6cqw}
+.scr .sb{display:flex;justify-content:space-between;font-size:3.4cqw;font-weight:600;opacity:.85}
+.scr .h{font-size:6.2cqw;font-weight:700;margin-top:6cqw}
+.scr .s{font-size:3.6cqw;opacity:.55;margin-top:1cqw}
+.scr .ring{width:44cqw;height:44cqw;border-radius:50%;margin:8cqw auto 0;border:4.5cqw solid #2f6bff;border-right-color:#1a2a4a;display:grid;place-items:center}
+.scr .ring b{font-size:11cqw;font-weight:700}
+.scr .ring small{display:block;font-size:3.4cqw;opacity:.6;text-align:center;font-weight:500}
+.scr .li{display:flex;justify-content:space-between;background:#111d36;border-radius:3cqw;padding:3.4cqw 4cqw;margin-top:3cqw;font-size:3.8cqw}
+.scr .li span{opacity:.6}
+.scr .mx{display:grid;grid-template-columns:repeat(7,1fr);gap:1.3cqw;margin-top:5cqw}
+.scr .mx i{aspect-ratio:1;border-radius:1cqw;background:#16233f;display:block}
+.scr .mx i.a{background:#2f6bff}.scr .mx i.b{background:#2552c4}.scr .mx i.c{background:#1d3e8f}
+.scr .bars{display:flex;align-items:flex-end;gap:2.4cqw;height:40cqw;margin-top:8cqw;padding:0 2cqw}
+.scr .bars i{flex:1;background:#2f6bff;border-radius:1.2cqw 1.2cqw 0 0;display:block}
+.scr .big{font-size:14cqw;font-weight:700;margin-top:6cqw;letter-spacing:-.02em}
+/* TikTok-Text */
+.tt{position:absolute;left:16%;right:16%;text-align:center;transform:translateY(-50%);z-index:3;
+  font-family:var(--sf);font-weight:600;color:#fff;line-height:1.2;font-size:6.2cqw;white-space:pre-line;word-wrap:break-word}
+.st-outline{text-shadow:
+  .075em 0 0 #000,-.075em 0 0 #000,0 .075em 0 #000,0 -.075em 0 #000,
+  .053em .053em 0 #000,-.053em .053em 0 #000,.053em -.053em 0 #000,-.053em -.053em 0 #000,
+  .07em .03em 0 #000,-.07em .03em 0 #000,.07em -.03em 0 #000,-.07em -.03em 0 #000,
+  .03em .07em 0 #000,-.03em .07em 0 #000,.03em -.07em 0 #000,-.03em -.07em 0 #000}
+.st-box,.st-boxDark{line-height:1.5}
+.st-box span,.st-boxDark span{padding:.1em .38em;border-radius:.26em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.st-box span{background:#fff;color:#111}
+.st-boxDark span{background:rgba(0,0,0,.6);color:#fff}
+.st-gelb{color:#ecd45a;font-family:"Avenir Next Condensed","Arial Narrow",var(--sf);font-weight:700;font-variant:small-caps;letter-spacing:.01em;
+  text-shadow:0 .045em .08em rgba(0,0,0,.6),.03em .045em .08em rgba(0,0,0,.6);line-height:1.1}
+.st-poster{color:#ecd45a;font-family:"DIN Condensed","Avenir Next Condensed",Impact,var(--sf);font-weight:700;text-transform:uppercase;
+  text-align:left;left:8%;right:16%;line-height:1.08;text-shadow:0 .03em .06em rgba(0,0,0,.4)}
+.f-strong{font-family:"Avenir Next Condensed","Arial Narrow",var(--sf)!important;font-weight:700}
+.f-type{font-family:"Courier New",Courier,monospace!important;font-weight:700}
+.f-poster{font-family:"DIN Condensed","Avenir Next Condensed",Impact,var(--sf)!important;text-transform:uppercase}
+/* Kommentar-Sticker */
+.stk{position:absolute;left:14%;top:24%;z-index:3;background:#fff;color:#111;border-radius:2.4cqw;padding:2.6cqw 3.4cqw;
+  font-family:var(--sf);font-size:3.4cqw;max-width:62%;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.18)}
+.stk .who{display:flex;align-items:center;gap:1.6cqw;font-size:2.8cqw;color:#8a8a8e;margin-bottom:1cqw}
+.stk .who i{width:4.6cqw;height:4.6cqw;border-radius:50%;background:linear-gradient(160deg,#c98d6a,#7a4a35);display:block}
+.stk b{font-weight:600}
+
+/* ---------- Heute ---------- */
+.today{flex-direction:column;overflow:auto;padding:0 28px 24px 24px}
+.hd{display:flex;align-items:baseline;gap:12px;padding:2px 0 10px}
+.hd h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.hd .r{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--text2)}
+.status{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:.5px solid var(--sep);border-bottom:.5px solid var(--sep);font-size:13px}
+.status .ib{display:flex;gap:14px;margin-left:auto;color:var(--text2)}
+.status .ib b{color:var(--text);font-weight:500}
+.status .ib .full b{color:var(--orange)}
+.perf{display:grid;grid-template-columns:1fr 1.45fr 1.15fr;border-bottom:.5px solid var(--sep)}
+.perf>div{padding:12px 16px 12px 0;display:flex;flex-direction:column;gap:3px}
+.perf>div+div{padding-left:18px;border-left:.5px solid var(--sep2)}
+.perf .l{font-size:12px;color:var(--text2)}
+.perf .v{display:flex;align-items:baseline;gap:8px}
+.perf .v b{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.perf .v .d{font-size:12px}
+.dn{color:var(--red)} .up{color:var(--text2)}
+.perf .v svg{margin-left:auto;align-self:center}
+.perf .n{font-size:11.5px;color:var(--text3)}
+.block{padding-top:18px}
+.fmts{display:flex;gap:16px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.fc{width:118px;flex:none}
+.fc .sl{border-radius:8px;box-shadow:0 0 0 .5px rgba(255,255,255,.12)}
+.fc .nm{font-size:12.5px;font-weight:500;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc .mt{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px;color:var(--text2)}
+.fc .mt .f{margin-left:auto;font-weight:600;color:var(--text)}
+.fc .hm{font-size:11px;color:var(--text3);margin-top:2px}
+.tkr{position:absolute;right:3.5cqw;bottom:16cqw;display:flex;flex-direction:column;gap:5cqw;z-index:4;align-items:center}
+.tkr i{width:7cqw;height:7cqw;border-radius:50%;background:rgba(255,255,255,.88);display:block;box-shadow:0 0 1cqw rgba(0,0,0,.25)}
+.tkr i:first-child{width:9cqw;height:9cqw;background:linear-gradient(160deg,#ddd,#999);border:.6cqw solid #fff}
+.tkb{position:absolute;left:4cqw;bottom:5cqw;right:20cqw;z-index:4}
+.tkb i{display:block;height:2.2cqw;border-radius:1cqw;background:rgba(255,255,255,.85);margin-top:1.8cqw}
+.tkb i:first-child{width:45%}.tkb i:last-child{width:70%;opacity:.7}
+.nightrow{display:flex;align-items:center;gap:12px;padding:11px 14px;margin-top:16px;border-radius:10px;background:var(--fill2);
+  box-shadow:inset 0 0 0 .5px var(--sep2)}
+.nightrow svg{color:var(--blue)}
+.nightrow b{font-weight:600}
+.nightrow .muted{margin-left:4px}
+.nightrow .go{margin-left:auto}
+.yrow{display:grid;grid-template-columns:120px 1fr 110px 70px;align-items:center;min-height:30px;border-bottom:.5px solid var(--sep2);gap:10px}
+.yrow .w{color:var(--orange)}
+.yrow .best{color:var(--text2);text-align:right}
+.live{display:flex;align-items:center;gap:16px;margin-top:10px}
+.live .ls{display:flex;gap:10px}
+.live .ls .sl{width:62px;border-radius:5px;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.9,.25,1)}
+.live .ls .sl.in{opacity:1;transform:none}
+.live .meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+.live .meta .ev{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.livedot{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block;margin-right:6px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.caret{display:inline-block;width:.08em;height:1em;background:#fff;vertical-align:-.12em;margin-left:.04em;box-shadow:0 0 0 .05em #000;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.okchk{color:var(--green);font-size:12px;opacity:0;transition:opacity .3s}
+.okchk.in{opacity:1}
+
+/* ---------- Nacht-Review ---------- */
+.review{min-height:0}
+.rl{width:282px;border-right:.5px solid var(--sep);overflow:auto;padding:4px 12px 16px 16px;flex:none}
+.ri{display:flex;gap:10px;padding:9px 10px;border-radius:9px;margin-top:2px}
+.ri.on{background:rgba(10,132,255,.20)}
+.ri .th{width:36px;flex:none}
+.ri .th .sl{border-radius:4px}
+.ri .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ri .k{font-size:11px;color:var(--text2)}
+.ri .t{font-weight:500;font-size:13px}
+.ri .q{font-size:12px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ri.rej .t{color:var(--text2)}
+.ri.rej .go{margin-left:auto;color:var(--blue);font-size:12px;white-space:nowrap;align-self:center}
+.rl .sec{padding:16px 10px 4px}
+.rc{flex:1;display:flex;min-width:0}
+.phonecol{width:340px;display:flex;flex-direction:column;align-items:center;padding:6px 0 14px;flex:none}
+.phone{width:286px;border-radius:40px;background:#232326;padding:6px;box-shadow:0 0 0 .5px rgba(255,255,255,.14)}
+.pscr{border-radius:33px;overflow:hidden;background:#000;position:relative;height:580px;display:flex;flex-direction:column}
+.pscr .area{position:relative;flex:1;overflow:hidden}
+.pscr .area .sl{position:absolute;inset:auto 0 0 0;width:100%;border-radius:0}
+.pscr .area .sl{top:0;bottom:auto}
+.ptop{position:absolute;top:0;left:0;right:0;z-index:6;height:62px;display:flex;align-items:flex-end;justify-content:center;gap:16px;
+  padding-bottom:8px;color:#fff;font-size:14px;font-weight:600;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0))}
+.ptop span{opacity:.6}.ptop b{border-bottom:2px solid #fff;padding-bottom:3px}
+.ptop svg{position:absolute;right:16px;bottom:10px}
+.pclock{position:absolute;top:10px;left:26px;color:#fff;font-size:13px;font-weight:600;z-index:7}
+.prail{position:absolute;right:8px;bottom:96px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:16px}
+.prail .av{width:40px;height:40px;border-radius:50%;border:1.5px solid #fff;background:linear-gradient(160deg,#5b6b84,#26303f);position:relative}
+.prail .av::after{content:"+";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:17px;height:17px;border-radius:50%;
+  background:#fe2c55;color:#fff;font-size:13px;line-height:16px;text-align:center;font-weight:700}
+.prail svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.prail .disc{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#555 0,#555 22%,#1b1b1b 23%);border:6px solid #2b2b2b}
+.pinfo{position:absolute;left:12px;right:64px;bottom:14px;z-index:6;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pinfo b{font-size:14px}
+.pinfo p{font-size:13px;margin-top:4px;line-height:1.3}
+.pinfo .snd{font-size:12.5px;margin-top:6px;opacity:.95}
+.pdots{position:absolute;left:0;right:0;bottom:84px;z-index:6;display:flex;justify-content:center;gap:5px}
+.pdots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45);display:block}
+.pdots i.on{background:#fff}
+.pnav{height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;color:#fff;font-size:10px;flex:none;padding:0 6px 6px}
+.pnav div{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.75}
+.pnav div.on{opacity:1}
+.pnav .plus{width:40px;height:26px;border-radius:7px;background:#fff;position:relative;opacity:1;box-shadow:-3px 0 0 #25f4ee,3px 0 0 #fe2c55}
+.pnav .plus::after{content:"+";color:#000;font-size:20px;font-weight:600;position:absolute;inset:0;display:grid;place-items:center;line-height:1}
+.pctl{display:flex;align-items:center;gap:14px;margin-top:12px;color:var(--text2);font-size:12px}
+.pctl button{width:26px;height:26px;border-radius:13px;background:var(--ctl);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07);display:grid;place-items:center}
+.pctl label{display:flex;align-items:center;gap:6px}
+.toggle{width:28px;height:17px;border-radius:9px;background:#34c759;position:relative;display:inline-block}
+.toggle::after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.rd{flex:1;min-width:0;padding:8px 26px 18px 10px;display:flex;flex-direction:column;overflow:auto}
+.rd .k{font-size:12px;color:var(--text2)}
+.rd h3{font-size:19px;font-weight:700;margin-top:3px;letter-spacing:-.01em}
+.rd .who{color:var(--text2);margin-top:4px;display:flex;align-items:center;gap:8px}
+.rd .why{margin-top:16px;font-size:13.5px;line-height:1.5}
+.rd .why b{font-weight:600}
+.kv{margin-top:14px;border-top:.5px solid var(--sep)}
+.kv .row{min-height:32px}
+.kv .row .l{width:110px;color:var(--text2);flex:none}
+.kv .row .v{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--fill)}
+.disc2{border-bottom:.5px solid var(--sep2);min-height:32px;display:flex;align-items:center;gap:8px;color:var(--text)}
+.disc2 svg{color:var(--text3)}
+.disc2 span{color:var(--text3);margin-left:auto;font-size:12px}
+.acts{display:flex;gap:10px;margin-top:auto;padding-top:18px;align-items:center}
+.acts .hint{color:var(--text3);font-size:12px;margin-left:auto}
+
+/* ---------- Studio ---------- */
+.studio{min-height:0}
+.lp{width:228px;border-right:.5px solid var(--sep);display:flex;flex-direction:column;flex:none;overflow:auto;padding:4px 12px 14px 14px}
+.layer{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;font-size:12.5px}
+.layer.on{background:rgba(10,132,255,.22)}
+.layer .g{width:20px;height:20px;border-radius:5px;background:var(--fill);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--text2);flex:none}
+.layer .e{margin-left:auto;color:var(--text3)}
+.layer span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.lib .sl{border-radius:5px;box-shadow:0 0 0 .5px rgba(255,255,255,.1)}
+.lib .x{position:relative}
+.lib .x.off .sl{opacity:.35}
+.lib .x.off::after{content:"anderes Design";position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:9px;color:var(--text2)}
+.stks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.stks div{aspect-ratio:1;border-radius:8px;background:var(--fill2);box-shadow:inset 0 0 0 .5px var(--sep);display:grid;place-items:center}
+.cv{flex:1;display:flex;flex-direction:column;min-width:0;background:#060607}
+.cvm{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+.canvas{width:262px;position:relative}
+.canvas .sl{border-radius:4px;box-shadow:0 0 0 .5px rgba(255,255,255,.14)}
+.safe{position:absolute;left:16%;right:16%;top:12%;bottom:24%;border:1px dashed rgba(255,255,255,.55);z-index:5;pointer-events:none;border-radius:2px}
+.selbox{position:absolute;z-index:6;border:1.5px solid #0a84ff;pointer-events:none;border-radius:2px}
+.selbox i{position:absolute;width:7px;height:7px;background:#0b0b0c;border:1.5px solid #0a84ff;border-radius:2px}
+.selbox i:nth-child(1){left:-4px;top:-4px}.selbox i:nth-child(2){right:-4px;top:-4px}.selbox i:nth-child(3){left:-4px;bottom:-4px}.selbox i:nth-child(4){right:-4px;bottom:-4px}
+.guide{position:absolute;left:50%;top:-14px;bottom:-14px;border-left:1px solid rgba(255,45,85,.85);z-index:5;pointer-events:none}
+.ovl .tkr,.ovl .tkb{opacity:.9}
+.fbar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:16px;
+  background:rgba(44,44,48,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.4);font-size:12px;color:var(--text)}
+.fbar button{height:24px;min-width:24px;padding:0 7px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.fbar button.on{background:rgba(255,255,255,.12)}
+.fbar .s{width:.5px;height:16px;background:var(--sep);margin:0 2px}
+.strip{height:104px;border-top:.5px solid var(--sep);display:flex;align-items:center;gap:12px;padding:0 18px;flex:none;background:var(--win)}
+.strip .t{width:46px;position:relative;flex:none}
+.strip .t .sl{border-radius:4px;box-shadow:0 0 0 .5px rgba(255,255,255,.12)}
+.strip .t.on .sl{box-shadow:0 0 0 2px var(--blue)}
+.strip .t b{position:absolute;left:-12px;top:0;font-size:10px;color:var(--text3);font-weight:500}
+.strip .add{width:46px;aspect-ratio:9/16;border-radius:4px;border:1px dashed rgba(255,255,255,.22);display:grid;place-items:center;color:var(--text3);font-size:18px;flex:none}
+.strip .inf{margin-left:auto;color:var(--text2);font-size:12px;text-align:right;line-height:1.5}
+.check{height:46px;border-top:.5px solid var(--sep);display:flex;align-items:center;gap:16px;padding:0 16px 0 18px;flex:none;background:var(--win);font-size:12.5px}
+.check .ok{color:var(--green)} .check .wa{color:var(--orange)}
+.check .sp{flex:1}
+.insp{width:268px;border-left:.5px solid var(--sep);overflow:auto;padding:4px 16px 16px;flex:none}
+.insp .sec{padding:12px 0 6px}
+.fld{display:flex;align-items:center;gap:8px;min-height:30px;font-size:12.5px}
+.fld .l{width:74px;color:var(--text2);flex:none}
+.pop{flex:1;height:24px;border-radius:6px;background:var(--ctl);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07);display:flex;align-items:center;padding:0 8px;justify-content:space-between}
+.ta{width:100%;min-height:52px;border-radius:7px;border:0;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12);padding:7px 8px;font:inherit;font-size:12.5px;resize:none;outline:none;background:rgba(255,255,255,.05);color:var(--text)}
+.ta:focus{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),0 0 0 3px rgba(10,132,255,.4)}
+.sgm{display:flex;background:rgba(255,255,255,.07);border-radius:7px;padding:2px;flex:1}
+.sgm button{flex:1;height:20px;border-radius:5px;font-size:11.5px;padding:0 2px;white-space:nowrap}
+.sgm button.on{background:var(--ctlOn);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.inp{width:58px;height:24px;border-radius:6px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1);display:flex;align-items:center;justify-content:flex-end;padding:0 7px;background:rgba(255,255,255,.05)}
+.cb{display:flex;align-items:center;gap:7px;min-height:26px;font-size:12.5px}
+.cb i{width:14px;height:14px;border-radius:4px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:10px;font-style:normal;font-weight:700}
+.lock{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:var(--fill2);font-size:12px;color:var(--text2);margin-top:4px}
+
+/* Große Zahlen (ohne Kacheln) */
+.hero{display:grid;grid-template-columns:repeat(4,1fr);border-top:.5px solid var(--sep);border-bottom:.5px solid var(--sep)}
+.hero>div{padding:14px 16px 14px 0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hero>div+div{padding-left:20px;border-left:.5px solid var(--sep2)}
+.hero .l{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.02em;text-transform:uppercase}
+.hero .v{display:flex;align-items:baseline;gap:9px}
+.hero .v b{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",var(--sf);font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.hero .v b.money{color:var(--green)}
+.hero .n{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:10px;font-size:11.5px;font-weight:600;background:var(--fill);color:var(--text2)}
+.tr.g{background:var(--greenBg);color:var(--green)}.tr.r{background:var(--redBg);color:var(--red)}
+.mk{display:flex;align-items:center;gap:10px;padding:18px 0 8px}
+.mk h3{font-size:15px;font-weight:600}
+.mk .r{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--text2)}
+/* Apps & Zahlen */
+.apps{flex-direction:column;overflow:auto;padding:0 28px 26px 24px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:18px}
+.chart h4{font-size:13px;font-weight:600}
+.chart .say{font-size:12px;color:var(--text2);margin-top:2px}
+.chart svg{display:block;margin-top:10px;width:100%;height:150px;overflow:visible}
+.chart .ax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--text3);margin-top:4px}
+.chart .lg{display:flex;gap:12px;font-size:11px;color:var(--text2);margin-top:6px}
+.chart .lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;padding-top:20px}
+.lst .row{min-height:30px;font-size:13px}
+.lst .row .v{margin-left:auto;font-weight:500}
+.lst .row .s{color:var(--text3);font-size:12px;margin-left:8px;min-width:96px;text-align:right}
+.lst .sec{padding-bottom:4px}
+.fb{display:inline-block;height:6px;border-radius:3px;background:rgba(235,235,245,.55);margin-left:10px;vertical-align:middle}
+.thonly{display:none}.apps.th .gymonly{display:none}.apps.th .thonly{display:grid}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .live .ls .sl{opacity:1;transform:none}
+  .okchk{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <span class="cap">Mockup · Studio für macOS 27 · dunkel</span>
+  <div class="seg" id="tabs">
+    <button data-v="today" class="on">Heute</button>
+    <button data-v="apps">Apps &amp; Zahlen</button>
+    <button data-v="review">Nacht-Review</button>
+    <button data-v="studio">Studio-Editor</button>
+  </div>
+  <span class="cap">Beispielwerte nahe am Stand 14.12.</span>
+</div>
+
+<div class="stagewrap" id="wrap">
+<div class="stage" id="stage">
+<div class="win">
+
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="appsel" title="App wählen">
+      <div class="ic"><span></span></div><b>MyGymTrack</b>
+      <svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5 5 1.5l3 3M2 7.5l3 3 3-3"/></svg>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#" data-v="today" class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>Heute</a>
+      <a href="#" data-v="apps"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 13.5V8.5M6.3 13.5V4.5M9.7 13.5V7M13 13.5V2.5"/></svg>Apps &amp; Zahlen</a>
+      <div class="sh" style="padding-left:9px">Marketing</div>
+      <a href="#" data-v="review"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/></svg>Nacht-Review<span class="bd b">3</span></a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="m5.4 8.2 1.8 1.8 3.5-3.7"/></svg>Absegnen<span class="bd b">12</span></a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="5" height="8.5" rx="1.2"/><rect x="9" y="2.5" width="5" height="8.5" rx="1.2"/><path d="M2 13.5h12" stroke-linecap="round"/></svg>Formate</a>
+      <a href="#" data-v="studio"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5 13.5 5.5 6 13H3v-3Z"/><path d="m9 4 3 3"/></svg>Studio</a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 9.5 3.6 3.2h8.8L14 9.5V13H2Z"/><path d="M2 9.5h3.5l1 1.6h3l1-1.6H14"/></svg>Postfach &amp; Lauf</a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5 6 8l3 2.5 5-6"/><path d="M10.5 4.5H14V8"/></svg>TikTok-Performance</a>
+    </nav>
+    <div class="sh">Konten</div>
+    <div class="acc"><i class="dot"></i>Gym.time<span>2/5</span></div>
+    <div class="acc"><i class="dot"></i>Jack<span>1/5</span></div>
+    <div class="acc"><i class="dot y"></i>Max.Lift<span>5/5</span></div>
+    <div class="acc"><i class="dot y"></i>Hunter<span>0/5</span></div>
+    <div class="acc"><i class="dot"></i>MyGymTrack<span>4/5</span></div>
+    <div class="sh">Bibliothek</div>
+    <div class="nav">
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.5" y="1.8" width="7" height="12.4" rx="1.6"/></svg>Screens<span class="bd">83</span></a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="1.6"/><path d="m2.5 11 3.5-3.5 3 3 2-2 2.5 2.5"/></svg>Fotos<span class="bd">1.319</span></a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 2.5h10v6.5L9 13.5H3Z"/><path d="M9 13.5V9h4"/></svg>Sticker</a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h6"/></svg>Hooks</a>
+    </div>
+    <div class="foot nav"><a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 4.5h6M11.5 4.5h2M2.5 11.5h2M7.5 11.5h6"/><circle cx="10" cy="4.5" r="1.5"/><circle cx="6" cy="11.5" r="1.5"/></svg>Regeln &amp; Tests</a></div>
+  </aside>
+
+  <main class="main">
+    <!-- Toolbar -->
+    <div class="tb">
+      <h1 id="tbt">Heute</h1><span class="sub" id="tbs">Montag, 14. Dezember</span>
+      <span class="sp"></span>
+      <div id="tbmid"></div>
+      <span class="cap2 ic" title="Aktualisieren"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.5v3h-3"/></svg></span>
+      <span class="cap2 ic" title="Inspector"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M10 2.5v11"/></svg></span>
+    </div>
+
+    <!-- (a) HEUTE -->
+    <section class="view today on" id="v-today">
+      <div class="hd">
+        <h2>Heute</h2>
+        <div class="r"><span>Stand 14:05 · alle Apps</span></div>
+      </div>
+      <div class="hero num">
+        <div data-go="apps"><span class="l">Einnahmen heute</span><div class="v"><b class="money cnt" data-to="11.94" data-f="eur">11,94 €</b><span class="tr g">▲ 18 %</span></div><span class="n">MyGymTrack 10,96 € · Thesis 0,98 €</span></div>
+        <div data-go="apps"><span class="l">Downloads heute</span><div class="v"><b class="cnt" data-to="31" data-f="plus">+31</b><span class="tr">−6</span></div><span class="n">Apple 24 · Google 7 · neue Konten live</span></div>
+        <div data-go="apps"><span class="l">Einnahmen Dezember</span><div class="v"><b class="money cnt" data-to="186" data-f="eur0">186 €</b><span class="tr">≈ 410 € erwartet</span></div><span class="n">MyGymTrack 171 € · Thesis 15 €</span></div>
+        <div data-go="apps"><span class="l">Downloads gesamt</span><div class="v"><b class="cnt" data-to="9712" data-f="int">9.712</b></div><span class="n">Apple Erst + Re · Google Play</span></div>
+      </div>
+      <div class="mk">
+        <h3>Marketing · MyGymTrack</h3>
+        <div class="r"><span>Nächster Entwurfslauf <b class="num" style="color:var(--text);font-weight:500">15:05</b> · 12 abgesegnet</span>
+          <button class="btn pri">Absegnen <kbd>12</kbd></button></div>
+      </div>
+      <div class="status">
+        <i class="dot"></i><span>Alles läuft · 0 Hänger</span>
+        <div class="ib num"><span>Postfach</span><span>Gym.time <b>2/5</b></span><span>Jack <b>1/5</b></span><span class="full">Max.Lift <b>5/5</b></span><span>Hunter <b>0/5</b></span><span>MyGymTrack <b>4/5</b></span></div>
+      </div>
+      <div class="perf">
+        <div><span class="l">Aufrufe · 7 Tage</span>
+          <div class="v num"><b>148.230</b><span class="d up">▲ 4 %</span></div>
+          <span class="n">5 Konten · Vorwoche 142.470</span></div>
+        <div><span class="l">Downloads je 1.000 Aufrufe · 7 Tage</span>
+          <div class="v num"><b>1,4</b><span class="d dn">▼ Vorwoche 1,5</span>
+            <svg width="96" height="22" viewBox="0 0 96 22" fill="none" aria-label="16 Wochen, von 10 auf 1,4"><path d="M1 3 L7 2.5 L13 2 L19 3.5 L25 5 L31 6.5 L37 9 L43 11 L49 12.5 L55 15 L61 16.5 L67 18 L73 18.5 L79 19 L85 19.5 L91 19.8" stroke="#8e8e93" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="91" cy="19.8" r="2" fill="#ff453a"/></svg></div>
+          <span class="n">Ende Aug. ≈10 · Apple-Erstdownloads bis 13.12. · 207 in 7 Tagen</span></div>
+        <div><span class="l">Entwürfe heute</span>
+          <div class="v num"><b>31</b><span class="d up">gesendet</span></div>
+          <span class="n">9 im Posteingang · 22 gepostet · 0 gescheitert</span></div>
+      </div>
+
+      <div class="block">
+        <div class="sec">Formate<span class="more">Alle Formate ›</span></div>
+        <div class="fmts" id="fmts"></div>
+      </div>
+
+      <div class="nightrow">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/></svg>
+        <span><b>Nacht-Review: 3 Vorschläge warten</b><span class="muted">· Format „it’s cool to do both“ · 12 Hook-Paare · 1 Chat · 2 verworfen · Thesis 6 Hooks</span></span>
+        <button class="btn go" data-go="review">Ansehen</button>
+      </div>
+
+      <div class="block">
+        <div class="sec">Jetzt<span class="more" style="color:var(--text3)">Live-Bau</span></div>
+        <div class="live">
+          <div class="ls" id="liveSlides"></div>
+          <div class="meta">
+            <span><span class="livedot"></span><b style="font-weight:600">Nachschub baut</b> <span class="muted">· Jack · Post 2 von 3 · Format „it’s cool to do both“</span></span>
+            <span class="ev" id="liveEv">step text · slide 1</span>
+            <span class="okchk" id="liveOk">✓ im Vorrat · wartet auf Absegnen</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="sec">Gestern · 13.12.</div>
+        <div id="yday" style="margin-top:4px"></div>
+      </div>
+      <div class="block" style="padding-top:14px">
+        <div class="row" style="border-top:.5px solid var(--sep2)"><span class="sec" style="width:120px">Laufende Tests</span><span>Nur Matrix</span><span class="muted">· seit 13.12. · Urteil ≈16.12.</span><span style="margin-left:auto;color:var(--text3)">›</span></div>
+      </div>
+    </section>
+
+
+    <!-- (d) APPS & ZAHLEN -->
+    <section class="view apps" id="v-apps">
+      <div class="hero num" id="appsHero" style="margin-top:2px"></div>
+      <div class="charts">
+        <div class="chart"><h4>Downloads pro Tag</h4><div class="say" id="sayDl"></div><svg id="chDl" preserveAspectRatio="none"></svg>
+          <div class="ax"><span>15.11.</span><span>1.12.</span><span>heute</span></div>
+          <div class="lg"><span><i style="background:#d1d1d6"></i>Apple</span><span><i style="background:#636366"></i>Google Play</span><span><i style="background:transparent;box-shadow:inset 0 0 0 1px #d1d1d6"></i>heute, unvollständig</span></div></div>
+        <div class="chart"><h4>Einnahmen pro Tag</h4><div class="say" id="sayRev"></div><svg id="chRev" preserveAspectRatio="none"></svg>
+          <div class="ax"><span>15.11.</span><span>1.12.</span><span>heute</span></div>
+          <div class="lg"><span><i style="background:#30d158"></i>Erlös nach Apple-Anteil, EUR</span><span style="color:var(--text3)">│ 11.12. eine Paywall</span></div></div>
+      </div>
+      <div class="cols gymonly">
+        <div class="lst">
+          <div class="sec">Abos &amp; Testwochen</div>
+          <div class="row"><span>Erlös seit Start</span><span class="v num">≈ 2.940 €</span><span class="s">Apple netto</span></div>
+          <div class="row"><span>Im Gratistest</span><span class="v num">9</span><span class="s">2 schon gekündigt</span></div>
+          <div class="row"><span>Test → Abo</span><span class="v num">41 %</span><span class="s">Kohorten ≥ 8 Tage</span></div>
+          <div class="row"><span>Abo-Starts heute</span><span class="v num">1</span><span class="s">Jahr · 1 Test</span></div>
+          <div class="row"><span>Nächste Zahlungen</span><span class="v num">158 €</span><span class="s">bis 31.12. ›</span></div>
+        </div>
+        <div class="lst">
+          <div class="sec">Funnel · Konten 19.11.–10.12. · n = 1.003</div>
+          <div class="row"><span>Onboarding fertig</span><span class="v num">81 %<span class="fb" style="width:65px"></span></span></div>
+          <div class="row"><span>Onboarding-Paywall gesehen</span><span class="v num">80 %<span class="fb" style="width:64px"></span></span></div>
+          <div class="row"><span>Test gestartet (der Seher)</span><span class="v num" style="color:var(--orange)">3,1 %<span class="fb" style="width:3px;background:var(--orange)"></span></span></div>
+          <div class="row"><span class="muted">Median Health &amp; Fitness</span><span class="v num muted">6,9 %<span class="fb" style="width:6px;opacity:.5"></span></span></div>
+          <div class="row"><span>Zweitchancen (Start, Ticket, Hinweis)</span><span class="v num">&lt; 1 %<span class="fb" style="width:1px"></span></span></div>
+        </div>
+        <div class="lst">
+          <div class="sec">Paywall</div>
+          <div class="row"><span>Eine Paywall seit 11.12.</span><span class="v">pw1 beendet</span><span class="s">Variante alt</span></div>
+          <div class="row"><span>Wo starten Tests &amp; Käufe</span><span class="v">Onboarding</span><span class="s">größte Stelle ›</span></div>
+          <div class="row"><span>Kauftipper → gekauft (iOS)</span><span class="v num">8/8</span><span class="s">seit 01.12.</span></div>
+        </div>
+        <div class="lst">
+          <div class="sec">Store &amp; Promotion</div>
+          <div class="row"><span>Store 2.4.17</span><span class="v">in Prüfung</span><span class="s">Build 1.3.447</span></div>
+          <div class="row"><span>Featuring-Nominierung Januar</span><span class="v" style="color:var(--orange)">Frist 18.12.</span><span class="s">noch 4 Tage</span></div>
+          <div class="row"><span>Downloads je 1.000 TikTok-Aufrufe</span><span class="v num">1,4</span><span class="s">Ende Aug. ≈10 ›</span></div>
+        </div>
+        <div class="lst">
+          <div class="sec">Live</div>
+          <div class="row"><span>Jetzt in der App</span><span class="v num">14</span><span class="s">Stand 14:05</span></div>
+          <div class="row"><span>Trainieren gerade</span><span class="v num">6</span><span class="s">Ø 5 um diese Zeit</span></div>
+        </div>
+        <div class="lst">
+          <div class="sec">Weitere Karten</div>
+          <div class="row"><span>Abos nach Paket · Monats-Historie · Kosten pro Kunde</span><span class="v" style="color:var(--text3)">›</span></div>
+          <div class="row"><span>Training · Ernährung · Ausdauer · Anmeldewege</span><span class="v" style="color:var(--text3)">›</span></div>
+        </div>
+      </div>
+      <div class="cols thonly">
+        <div class="lst">
+          <div class="sec">Thesis · Nutzer &amp; Käufe</div>
+          <div class="row"><span>Nutzer</span><span class="v num">412</span><span class="s">23 neu in 7 Tagen</span></div>
+          <div class="row"><span>Aktive Pässe</span><span class="v num">7</span><span class="s">2 Founder</span></div>
+          <div class="row"><span>Laufende Abos</span><span class="v num">3</span><span class="s">Monat oder Jahr</span></div>
+        </div>
+        <div class="lst">
+          <div class="sec">Thesis · Kosten</div>
+          <div class="row"><span>KI-Kosten diesen Monat</span><span class="v num">31,20 $</span><span class="s">Claude + Gemini</span></div>
+          <div class="row"><span>Bleibt übrig</span><span class="v num">−14,60 $</span><span class="s">Erlös minus KI</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (b) NACHT-REVIEW -->
+    <section class="view review" id="v-review">
+      <div class="rl">
+        <div class="sec" style="padding-top:6px">Offen · 3</div>
+        <div class="ri on">
+          <div class="th" id="th1"></div>
+          <div class="tx"><span class="k">Format · Max.Lift, Jack · 4 Slides</span><span class="t">it’s cool to do both</span><span class="q">von der Nacht übernommen, wartet auf dich</span></div>
+        </div>
+        <div class="ri">
+          <div class="th" id="th2"></div>
+          <div class="tx"><span class="k">Hook-Paare · 12</span><span class="t">you training on new year’s eve?</span><span class="q">→ of course · did you even sleep? → a bit · most people don’t need 6 days → i do</span></div>
+        </div>
+        <div class="ri">
+          <div class="th" id="th3"></div>
+          <div class="tx"><span class="k">Chat · iMessage dunkel</span><span class="t">ok this won’t last</span><span class="q">→ he texted that in march</span></div>
+        </div>
+        <div class="sec">Verworfen · 2</div>
+        <div class="ri rej"><div class="tx"><span class="t">2026 gym recap</span><span class="q">Wiederholung von „lifting-year-wrapped“; Screens fehlen</span></div><span class="go">Trotzdem ›</span></div>
+        <div class="ri rej"><div class="tx"><span class="t">locked in while everyone sleeps</span><span class="q">zu nah an „locked-in-pov“; Foto als letzte Slide passt nicht</span></div><span class="go">Trotzdem ›</span></div>
+        <div class="sec">Thesis</div>
+        <div class="ri rej"><div class="tx"><span class="t">6 Hooks · 3 Formate verworfen</span><span class="q">„vor weihnachten noch schnell kapitel drei“ → „schaffst du“</span></div></div>
+      </div>
+      <div class="rc">
+        <div class="phonecol">
+          <div class="phone"><div class="pscr">
+            <div class="area" id="parea">
+              <div class="pclock num">9:41</div>
+              <div class="ptop"><span>Folge ich</span><b>Für dich</b>
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.5 3.5"/></svg></div>
+              <div id="pslide"></div>
+              <div class="prail">
+                <div class="av"></div>
+                <svg width="30" height="28" viewBox="0 0 24 22"><path d="M12 21s-9-5.6-9-12.1A5 5 0 0 1 12 6a5 5 0 0 1 9 2.9C21 15.4 12 21 12 21Z" fill="#fff"/></svg>
+                <svg width="30" height="28" viewBox="0 0 24 22"><path d="M12 2C6.5 2 2 5.8 2 10.5c0 2.6 1.4 5 3.6 6.5L5 21l4.3-2.4c.9.2 1.8.3 2.7.3 5.5 0 10-3.8 10-8.4S17.5 2 12 2Z" fill="#fff"/></svg>
+                <svg width="26" height="28" viewBox="0 0 20 24"><path d="M3 2h14v20l-7-5-7 5Z" fill="#fff"/></svg>
+                <svg width="30" height="26" viewBox="0 0 24 20"><path d="M14 1v5C5 6 2 12 1 19c3-4 7-6 13-6v5l9-8.5Z" fill="#fff"/></svg>
+                <div class="disc"></div>
+              </div>
+              <div class="pdots" id="pdots"></div>
+              <div class="pinfo">
+                <b>Max.Lift</b>
+                <p>App: MyGymTrack (free) #gym #gymtok #holidays</p>
+                <div class="snd">♫ Sound wählst du in TikTok</div>
+              </div>
+            </div>
+            <div class="pnav"><div class="on">⌂<span>Start</span></div><div>◎<span>Freunde</span></div><div class="plus"></div><div>✉︎<span>Posteingang</span></div><div>◯<span>Profil</span></div></div>
+          </div></div>
+          <div class="pctl">
+            <button id="pprev" aria-label="Vorige Slide">‹</button>
+            <span class="num" id="pnum">Slide 1 von 4</span>
+            <button id="pnext" aria-label="Nächste Slide">›</button>
+            <label><span class="toggle"></span>TikTok-Oberfläche</label>
+          </div>
+        </div>
+        <div class="rd">
+          <span class="k">Format · Nacht zum 14.12. · Gym</span>
+          <h3>it’s cool to do both</h3>
+          <div class="who"><span class="pill p">Probe nach Absegnen</span>für Max.Lift, Jack</div>
+          <p class="why"><b>Warum:</b> Der Kontrast aus gemütlichem Feiertagsfoto und Screens, die die durchgehende Serie belegen, trifft das aktuelle Template und das Feiertags-Schuldgefühl. Das schlägt einen einzelnen Hook-Screen deutlich. Die Chaos-Fotos zwischen den Slides entfallen, weil nach Slide 1 nur Screenshots erlaubt sind.</p>
+          <div class="kv">
+            <div class="row"><span class="l">Slides</span><span class="v chips"><span class="chip">1 Foto</span><span class="chip">2 Start</span><span class="chip">3 Kalender</span><span class="chip">4 Statistik</span></span></div>
+            <div class="row"><span class="l">Design</span><span class="v">dark-blue · alle Screens vorhanden <span style="color:var(--green)">✓</span></span></div>
+            <div class="row"><span class="l">Hook-Varianten</span><span class="v">4 · „couch all day and still went to the gym“ …</span></div>
+            <div class="row"><span class="l">Probe</span><span class="v">3 Posts am ersten Tag · Urteil ab 3 Posts · behalten ab ×0,9 · 14 Tage</span></div>
+          </div>
+          <div style="margin-top:10px">
+            <div class="disc2"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 1.5 7 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Quellen<span>3</span></div>
+            <div class="disc2"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 1.5 7 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Opus-Bewertung<span>JSON</span></div>
+            <div class="disc2"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 1.5 7 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Recherche der Nacht<span>voller Text</span></div>
+          </div>
+          <div class="acts">
+            <button class="btn">Verwerfen <kbd>⌫</kbd></button>
+            <button class="btn" data-go="studio">Anpassen <kbd>E</kbd></button>
+            <button class="btn pri">Absegnen <kbd>⏎</kbd></button>
+            <span class="hint">↑↓ Vorschlag · ←→ Slide</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (c) STUDIO -->
+    <section class="view studio" id="v-studio">
+      <div class="lp">
+        <div class="sec" style="padding:6px 0 6px">Ebenen · Slide 1</div>
+        <div class="layer on"><span class="g">T</span><span class="n">Hook „it’s cool to do both“</span><span class="e">◉</span></div>
+        <div class="layer"><span class="g">☺</span><span class="n">Kommentar-Sticker</span><span class="e">◉</span></div>
+        <div class="layer"><span class="g">▣</span><span class="n">Foto · Topf 1 · Feiertag</span><span class="e">◉</span></div>
+        <div class="sec" style="padding:16px 0 0">Screens · dark-blue <span class="more">Alle ›</span></div>
+        <div class="lib" id="lib"></div>
+        <div class="sec" style="padding:16px 0 0">Sticker</div>
+        <div class="stks">
+          <div title="Kommentar-Antwort"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="1" width="24" height="15" rx="4" fill="#fff" stroke="#c7c7cc"/><circle cx="6" cy="8.5" r="2.5" fill="#c98d6a"/><rect x="10" y="6" width="11" height="2" rx="1" fill="#8e8e93"/><rect x="10" y="10" width="8" height="2" rx="1" fill="#c7c7cc"/></svg></div>
+          <div title="DM-Blase"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="2" width="22" height="13" rx="6.5" fill="#262626"/><rect x="5" y="7.5" width="12" height="2" rx="1" fill="#8e8e93"/></svg></div>
+          <div title="Pfeil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18C9 8 14 6 19 6M14 3l5 3-3 5"/></svg></div>
+          <div title="Kreis"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="2.2"><ellipse cx="12" cy="12" rx="9" ry="7" transform="rotate(-8 12 12)"/></svg></div>
+        </div>
+        <div class="sec" style="padding:16px 0 0">Fotos · Topf 1</div>
+        <div class="lib" id="lib2"></div>
+      </div>
+
+      <div class="cv">
+        <div class="cvm">
+          <div class="canvas ovl" id="canvas"></div>
+          <div class="fbar">
+            <button>−</button><button class="num">100 %</button><button>+</button><span class="s"></span>
+            <button class="on" title="Safe-Zone">▢ Safe-Zone</button><button class="on" title="TikTok-Oberfläche">TikTok</button><span class="s"></span>
+            <button title="Live-Bau abspielen">▶</button>
+          </div>
+        </div>
+        <div class="strip" id="strip"></div>
+        <div class="check">
+          <span class="ok">✓ ein Design je Post</span><span class="ok">✓ Text passt in die Safe-Zone</span><span class="ok">✓ Screens passen</span>
+          <span class="wa">⚠ Slide-1-Foto vor 30 h bei Jack benutzt</span>
+          <span class="sp"></span>
+          <button class="btn">Zur Abnahme rendern <kbd>⌘R</kbd></button>
+          <button class="btn pri">Als Probe starten</button>
+        </div>
+      </div>
+
+      <div class="insp">
+        <div class="sec">Text</div>
+        <textarea class="ta" id="txt" rows="2" aria-label="Text der Ebene">it’s cool to do both</textarea>
+        <div class="fld" style="margin-top:6px"><span class="l">Schrift</span>
+          <div class="sgm" id="font"><button data-f="classic" class="on">Classic</button><button data-f="strong">Strong</button><button data-f="type">Typewr.</button><button data-f="poster">Poster</button></div></div>
+        <div class="fld"><span class="l">Größe</span>
+          <div class="sgm" id="size"><button data-s="5.2">s</button><button data-s="6.2" class="on">m</button><button data-s="7.2">l</button><button data-s="9">xl</button></div>
+          <span class="inp num" id="px">60 px</span></div>
+        <div class="fld"><span class="l">Stil</span>
+          <div class="sgm" id="style"><button data-st="outline" class="on">Kontur</button><button data-st="box">Kasten</button><button data-st="boxDark">Dunkel</button><button data-st="gelb">Gelb</button></div></div>
+        <div class="fld"><span class="l">Ausrichtung</span>
+          <div class="sgm"><button>links</button><button class="on">Mitte</button><button>rechts</button></div></div>
+        <div class="fld"><span class="l">Zeilen max.</span><span class="inp num">3</span></div>
+
+        <div class="sec">Position</div>
+        <div class="fld"><span class="l">x</span><span class="inp num">0,50</span><span class="l" style="width:auto;margin-left:10px">y</span><span class="inp num">0,42</span></div>
+        <div class="cb"><i>✓</i>An Textstelle einrasten</div>
+        <div class="cb"><i>✓</i>In der Safe-Zone halten</div>
+
+        <div class="sec">Bild</div>
+        <div class="fld"><span class="l">Quelle</span><span class="pop">Topf 1 · vom Motor gewählt <span class="faint">▾</span></span></div>
+        <div class="lock">🔒 Original unverändert · kein Zoom, kein Filter</div>
+
+        <div class="sec">Format</div>
+        <div class="fld"><span class="l">Heimat</span><span class="pop">Max.Lift, Jack <span class="faint">▾</span></span></div>
+        <div class="fld"><span class="l">Probe</span><span class="muted">3 am ersten Tag · ×0,9 · 14 T</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+  /* ---------- Slide-Bausteine ---------- */
+  const screens = {
+    start: () => `<div class="scr"><div class="sb"><span>9:41</span><span>●●●</span></div>
+      <div class="h">Diese Woche</div><div class="s">Montag, 14. Dez.</div>
+      <div class="ring"><div><b>7/7</b><small>Tage</small></div></div>
+      <div class="li"><span>Push</span>58 min</div><div class="li"><span>Beine</span>64 min</div><div class="li"><span>Pull</span>51 min</div></div>`,
+    kalender: () => {
+      let c=''; const seq='abcaabaacbaabacaababcaaabcaabaacbaaab acaabbacaababcaaabacaabaacbaabacaababca';
+      for(let i=0;i<70;i++){const ch=seq[i%seq.length]; c+=`<i class="${ch===' '?'':ch}"></i>`;}
+      return `<div class="scr"><div class="sb"><span>9:41</span><span>●●●</span></div>
+      <div class="h">2026</div><div class="s">48 Wochen in Folge</div><div class="mx">${c}</div>
+      <div class="li" style="margin-top:6cqw"><span>Trainings</span>325</div></div>`;},
+    stats: () => `<div class="scr"><div class="sb"><span>9:41</span><span>●●●</span></div>
+      <div class="h">Statistik</div><div class="s">Trainings je Monat</div>
+      <div class="big">325</div><div class="s">Trainings in 2026</div>
+      <div class="bars">${[46,52,61,58,66,70,63,72,80,76,84,62].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div>`,
+    plan: () => `<div class="scr"><div class="sb"><span>9:41</span><span>●●●</span></div>
+      <div class="h">Plan</div><div class="s">Push · Pull · Beine</div>
+      <div class="li"><span>Bankdrücken</span>4 × 8</div><div class="li"><span>Schrägbank</span>3 × 10</div><div class="li"><span>Dips</span>3 × 12</div><div class="li"><span>Seitheben</span>4 × 15</div></div>`
+  };
+  function slide(o){
+    const bg = o.scr ? '' : ` bg-${o.bg||'warm'}`;
+    let h = `<div class="sl${bg}"${o.id?` id="${o.id}"`:''}>`;
+    if(o.scr) h += screens[o.scr]();
+    else h += '<div class="grain"></div>';
+    if(o.stk) h += `<div class="stk"><div class="who"><i></i>Antwort auf Kommentar von max</div><b>how do you stay consistent over the holidays</b></div>`;
+    if(o.text!=null){
+      const st = o.style||'outline';
+      const inner = (st==='box'||st==='boxDark') ? `<span>${esc(o.text)}</span>` : esc(o.text);
+      h += `<div class="tt st-${st}${o.font&&o.font!=='classic'?' f-'+o.font:''}" style="top:${o.y||42}%;font-size:${o.size||6.2}cqw">${inner}</div>`;
+    }
+    if(o.ui) h += '<div class="tkr"><i></i><i></i><i></i><i></i></div><div class="tkb"><i></i><i></i></div>';
+    return h + '</div>';
+  }
+
+  /* ---------- Heute: Formate ---------- */
+  const formats = [
+    {n:'it’s cool to do both', v:'p', vt:'Probe', f:'–', m:'Tag 1 · 0/3', home:'Max.Lift, Jack', s:{bg:'warm',text:'it’s cool to do both',y:40}},
+    {n:'my lifting year wrapped', v:'k', vt:'behalten', f:'×1,12', m:'9 Posts', home:'Jack', s:{bg:'gym',text:'my lifting year\nwrapped',y:30}},
+    {n:'locked in pov', v:'p', vt:'Probe', f:'×0,94', m:'2 Posts', home:'Hunter', s:{bg:'night',text:'pov: locked in\ntill january',y:34}},
+    {n:'soft launch', v:'p', vt:'Probe', f:'×1,02', m:'1 Post', home:'Gym.time', s:{bg:'cool',text:'soft launching the one\nwho never leaves me',y:38}},
+    {n:'then vs now', v:'v', vt:'verworfen', f:'×0,50', m:'3 Posts', home:'Max.Lift', s:{bg:'mirror',text:'me in january\nvs me now',y:30}},
+    {n:'actually', v:'v', vt:'verworfen', f:'×0,12', m:'3 Posts', home:'Hunter', s:{bg:'coffee',text:'actually, rest days\nare part of it',y:28}}
+  ];
+  $('#fmts').innerHTML = formats.map(f=>`<div class="fc">${slide(Object.assign({ui:true,size:7.4},f.s))}
+    <div class="nm" title="${f.n}">${f.n}</div>
+    <div class="mt"><span class="pill ${f.v}">${f.vt}</span><span class="f num">${f.f}</span></div>
+    <div class="hm">${f.home} · ${f.m}</div></div>`).join('');
+
+  /* ---------- Heute: Gestern ---------- */
+  const yd = [['Gym.time',8,0,260,'M1 13 L15 9 L29 11 L43 4 L57 6'],['Jack',7,0,224,'M1 10 L15 10 L29 8 L43 9 L57 9'],
+    ['Max.Lift',7,0,408,'M1 13 L15 6 L29 11 L43 8 L57 7'],['Hunter',9,2,670,'M1 11 L15 13 L29 3 L43 9 L57 6'],['MyGymTrack',10,1,907,'M1 9 L15 5 L29 11 L43 2 L57 4']];
+  $('#yday').innerHTML = yd.map(r=>`<div class="yrow num"><span>${r[0]}</span>
+    <span class="muted">${r[1]} gesendet · <span class="${r[2]>1?'w':''}">${r[2]} ${r[2]===1?'Null':'Nullen'}${r[2]>1?' ⚠':''}</span></span>
+    <span class="best">bester ${r[3]}</span>
+    <svg width="58" height="16" viewBox="0 0 58 16" fill="none"><path d="${r[4]}" stroke="#8e8e93" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`).join('');
+
+  /* ---------- Heute: Live-Bau ---------- */
+  const liveData = [
+    {bg:'warm', text:'couch all day and still\nwent to the gym', y:40},
+    {scr:'start', text:'48 week streak and\nstill ate everything', y:18},
+    {scr:'kalender', text:'325 trainings in 2026', y:26}
+  ];
+  const ls = $('#liveSlides');
+  ls.innerHTML = liveData.map((d,i)=>slide(Object.assign({id:'lv'+i,size:7.6},d,{text:''}))).join('');
+  const ev = $('#liveEv'), ok = $('#liveOk');
+  function setText(i, t, caret){
+    const el = document.querySelector('#lv'+i+' .tt');
+    el.innerHTML = esc(t) + (caret ? '<span class="caret"></span>' : '');
+  }
+  function finalState(){
+    liveData.forEach((d,i)=>{document.getElementById('lv'+i).classList.add('in'); setText(i,d.text,false);});
+    ok.classList.add('in'); ev.textContent = 'step done · 3 Slides · im Vorrat';
+  }
+  let timers = [];
+  const later = (fn,ms)=>timers.push(setTimeout(fn,ms));
+  function runLive(){
+    timers.forEach(clearTimeout); timers=[];
+    ok.classList.remove('in');
+    liveData.forEach((d,i)=>{document.getElementById('lv'+i).classList.remove('in'); setText(i,'',false);});
+    let t = 300;
+    liveData.forEach((d,i)=>{
+      later(()=>{document.getElementById('lv'+i).classList.add('in'); ev.textContent = `step bg · slide ${i+1}`;}, t);
+      t += 550;
+      later(()=>{ev.textContent = `step text · slide ${i+1}`;}, t);
+      for(let c=1;c<=d.text.length;c++){ const s=d.text.slice(0,c); later(()=>setText(i,s,true), t + c*38); }
+      t += d.text.length*38 + 260;
+      later(()=>{setText(i,d.text,false); ev.textContent = `step slide · slide ${i+1} gerendert`;}, t);
+      t += 350;
+    });
+    later(()=>{ok.classList.add('in'); ev.textContent='step done · 3 Slides · im Vorrat';}, t);
+    later(runLive, t + 5200);
+  }
+
+  /* ---------- Nacht-Review: Telefon ---------- */
+  const rv = [
+    {bg:'warm', text:'it’s cool to do both', y:40},
+    {scr:'start', text:'still 7 of 7 days\nthis week', y:18},
+    {scr:'kalender', text:'48 week streak,\nholidays included', y:26},
+    {scr:'stats', text:'325 trainings in 2026\nand still ate', y:70}
+  ];
+  $('#th1').innerHTML = slide({bg:'warm'});
+  $('#th2').innerHTML = slide({bg:'night'});
+  $('#th3').innerHTML = slide({bg:'cool'});
+  let ps = 0, typedOnce = false;
+  function showP(i, type){
+    ps = (i+rv.length)%rv.length;
+    const d = rv[ps];
+    $('#pslide').innerHTML = slide(Object.assign({}, d, {size:6.2, text: type ? '' : d.text}));
+    $('#pdots').innerHTML = rv.map((_,k)=>`<i class="${k===ps?'on':''}"></i>`).join('');
+    $('#pnum').textContent = `Slide ${ps+1} von ${rv.length}`;
+    if(type && !reduce){
+      const el = document.querySelector('#pslide .tt');
+      for(let c=1;c<=d.text.length;c++){ setTimeout(()=>{ if(ps===i) el.innerHTML = esc(d.text.slice(0,c)) + (c<d.text.length?'<span class="caret"></span>':''); }, 250 + c*45); }
+    } else if(type){ document.querySelector('#pslide .tt').textContent = d.text; }
+  }
+  $('#pprev').onclick = ()=>showP(ps-1);
+  $('#pnext').onclick = ()=>showP(ps+1);
+
+  /* ---------- Studio ---------- */
+  const st = {text:'it’s cool to do both', size:6.2, style:'outline', font:'classic', sel:0};
+  const sSlides = [
+    ()=>({bg:'warm', text:st.text, y:42, size:st.size, style:st.style, font:st.font, stk:true, ui:true}),
+    ()=>({scr:'start', text:'still 7 of 7 days\nthis week', y:18, ui:true}),
+    ()=>({scr:'kalender', text:'48 week streak,\nholidays included', y:26, ui:true}),
+    ()=>({scr:'stats', text:'325 trainings in 2026\nand still ate', y:70, ui:true})
+  ];
+  function drawCanvas(){
+    const d = sSlides[st.sel]();
+    const ttBox = st.sel===0 ? `<div class="selbox" id="selbox"><i></i><i></i><i></i><i></i></div><div class="guide"></div>` : '';
+    $('#canvas').innerHTML = slide(d) + '<div class="safe"></div>' + ttBox;
+    if(st.sel===0) requestAnimationFrame(placeSel);
+    $('#strip').innerHTML = sSlides.map((f,i)=>`<div class="t${i===st.sel?' on':''}" data-i="${i}"><b>${i+1}</b>${slide(Object.assign(f(),{ui:false,stk:false}))}</div>`).join('')
+      + '<div class="add">+</div><div class="inf">Format „it’s cool to do both“ · 4 Slides<br>Lokal gerendert · Abnahme noch offen</div>';
+    document.querySelectorAll('#strip .t').forEach(el=>el.onclick=()=>{st.sel=+el.dataset.i; drawCanvas();});
+  }
+  function placeSel(){
+    const tt = document.querySelector('#canvas .tt'), box = document.getElementById('selbox');
+    if(!tt||!box) return;
+    const c = document.getElementById('canvas').getBoundingClientRect(), r = tt.getBoundingClientRect();
+    const k = c.width / document.getElementById('canvas').offsetWidth;
+    box.style.left = (r.left-c.left)/k - 4 + 'px'; box.style.top = (r.top-c.top)/k - 3 + 'px';
+    box.style.width = r.width/k + 8 + 'px'; box.style.height = r.height/k + 6 + 'px';
+  }
+  function seg(id, key, attr, after){
+    document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{
+      document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); st[key] = attr==='s' ? +b.dataset[attr] : b.dataset[attr];
+      if(after) after(); st.sel=0; drawCanvas();
+    });
+  }
+  seg('style','style','st'); seg('font','font','f');
+  seg('size','size','s',()=>{ $('#px').textContent = Math.round(st.size/6.2*60)+' px'; });
+  $('#txt').addEventListener('input', e=>{ st.text = e.target.value; st.sel=0; drawCanvas(); });
+  $('#lib').innerHTML = ['start','kalender','stats','plan','kalender','start'].map((s,i)=>`<div class="x${i>3?' off':''}">${slide({scr:s})}</div>`).join('');
+  $('#lib2').innerHTML = ['warm','night','cool','gym','coffee','mirror'].map(b=>`<div class="x">${slide({bg:b})}</div>`).join('');
+
+  /* ---------- Apps & Zahlen ---------- */
+  function rnd(seed){ let x=seed; return ()=>{ x=(x*16807)%2147483647; return (x-1)/2147483646; }; }
+  function series(seed, n, base, spread, spikes){ const r=rnd(seed); return Array.from({length:n},(_,i)=>{ let v=base*(0.75+r()*spread); if(spikes&&r()<spikes) v+=base*(1.5+r()*1.4); return Math.max(0,v); }); }
+  const N=30;
+  const D = {
+    gym:{ apple:series(7,N,20,.6).map(Math.round), google:series(11,N,6,.7).map(Math.round), rev:series(5,N,9,.6,.18),
+      hero:[['Einnahmen heute','10,96 €','money','<span class="tr g">▲ 18 %</span>','Ø 9,30 € bis 14 Uhr'],['Downloads gesamt','9.598','','<span class="tr">+27 heute</span>','Apple Erst + Re · Google Play'],['Zahlende Abos','112','','<span class="tr g">▲ 2</span>','5 gekündigt zum Laufzeitende'],['Voraussichtlich Dezember','≈ 372 €','money','','171 € da · 158 € fällig · 43 € aus Tests']] },
+    th:{ apple:series(3,N,3,.9).map(Math.round), google:series(4,N,.8,.9).map(Math.round), rev:series(9,N,.4,.5,.12),
+      hero:[['Erlös heute','0,98 €','money','<span class="tr">±0</span>','1 Kauf'],['Nutzer','412','','<span class="tr">+3 heute</span>','23 neu in 7 Tagen'],['Aktive Pässe','7','','','2 Founder'],['Erlös netto Dezember','15 €','money','','Apple-Anteil 15 %, geschätzt']] }
+  };
+  D.all = { apple:D.gym.apple.map((v,i)=>v+D.th.apple[i]), google:D.gym.google.map((v,i)=>v+D.th.google[i]), rev:D.gym.rev.map((v,i)=>v+D.th.rev[i]),
+    hero:[['Einnahmen heute','11,94 €','money','<span class="tr g">▲ 18 %</span>','MyGymTrack 10,96 € · Thesis 0,98 €'],['Downloads gesamt','9.712','','<span class="tr">+31 heute</span>','MyGymTrack 9.598 · Thesis 114'],['Zahlende Abos','115','','<span class="tr g">▲ 2</span>','MyGymTrack 112 · Thesis 3'],['Voraussichtlich Dezember','≈ 410 €','money','','186 € da · Rest fällig und aus Tests']] };
+  function bars(svg, a, b, color, colorB){
+    const W=600, H=150, n=a.length, gap=3, bw=(W-gap*(n-1))/n;
+    const tot=a.map((v,i)=>v+(b?b[i]:0)), mx=Math.max(...tot)*1.12;
+    let h='';
+    for(let k=1;k<=3;k++){ const y=H-H*k/4; h+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.06)" stroke-width="1"/>`; }
+    a.forEach((v,i)=>{
+      const x=i*(bw+gap), today=i===n-1;
+      const ha=H*v/mx, hb=b?H*b[i]/mx:0;
+      if(today){
+        h+=`<rect x="${x}" y="${H-ha-hb}" width="${bw}" height="${ha+hb}" rx="2.5" fill="none" stroke="${color}" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+      } else {
+        h+=`<rect class="bar" x="${x}" y="${H-ha}" width="${bw}" height="${ha}" rx="2.5" fill="${color}"/>`;
+        if(b) h+=`<rect class="bar" x="${x}" y="${H-ha-hb}" width="${bw}" height="${Math.max(0,hb-1)}" rx="2.5" fill="${colorB}"/>`;
+      }
+    });
+    const pi=Math.round(n*0.9)-1, px=pi*(bw+gap)-1;
+    if(color==='#30d158') h+=`<line x1="${px}" x2="${px}" y1="0" y2="${H}" stroke="rgba(235,235,245,.35)" stroke-dasharray="2 3"/>`;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=h;
+  }
+  const eur = v => v.toFixed(2).replace('.',',')+' €';
+  function renderApps(k){
+    const d=D[k];
+    $('#appsHero').innerHTML = d.hero.map(x=>`<div><span class="l">${x[0]}</span><div class="v"><b class="${x[2]}">${x[1]}</b>${x[3]}</div><span class="n">${x[4]}</span></div>`).join('');
+    const dl=d.apple.map((v,i)=>v+d.google[i]); const avg=dl.slice(0,-1).reduce((a,b)=>a+b,0)/(N-1);
+    $('#sayDl').textContent = `Ø ${Math.round(avg)}/Tag · heute ${dl[N-1]} bis jetzt`;
+    const ra=d.rev.slice(0,-1).reduce((a,b)=>a+b,0)/(N-1);
+    $('#sayRev').textContent = `Ø ${eur(ra)}/Tag · Jahresabos tragen einzelne Tage`;
+    bars($('#chDl'), d.apple, d.google, '#d1d1d6', '#636366');
+    bars($('#chRev'), d.rev, null, '#30d158');
+    document.getElementById('v-apps').classList.toggle('th', k==='th');
+  }
+
+  /* ---------- Ansichten ---------- */
+  let appK='gym';
+  const titles = {apps:['Apps & Zahlen','MyGymTrack · Woche'], today:['Heute','Montag, 14. Dezember'], review:['Nacht-Review','Nacht zum 14.12. · 3 offen'], studio:['Studio','it’s cool to do both']};
+  function show(v){
+    document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on', x.id==='v-'+v));
+    document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+    document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.v===v));
+    $('#tbt').textContent = titles[v][0]; $('#tbs').textContent = titles[v][1];
+    $('#tbmid').innerHTML = v==='apps'
+      ? `<div style="display:flex;gap:10px"><div class="seg sm" id="appSeg"><button data-k="all">Alle</button><button data-k="gym">MyGymTrack</button><button data-k="th">Thesis</button></div><div class="seg sm"><button class="on">Woche</button><button>Monat</button><button>Quartal</button></div></div>`
+      : v==='studio'
+      ? '<div class="seg sm"><button>Slide</button><button class="on">Format</button><button>TikTok</button></div>'
+      : (v==='review' ? '<div class="seg sm"><button class="on">Alle Apps</button><button>Gym</button><button>Thesis</button></div>' : '');
+    if(v==='review'){ showP(0, !typedOnce); typedOnce = true; }
+    if(v==='studio') drawCanvas();
+    if(v==='apps'){
+      const setK=k=>{ appK=k; document.querySelectorAll('#appSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k)); $('#tbs').textContent=({all:'Alle Apps',gym:'MyGymTrack',th:'Thesis'})[k]+' · Woche'; renderApps(k); };
+      document.querySelectorAll('#appSeg button').forEach(b=>b.onclick=()=>setK(b.dataset.k)); setK(appK);
+    }
+  }
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  document.querySelectorAll('#nav a').forEach(a=>a.onclick=e=>{e.preventDefault(); if(a.dataset.v) show(a.dataset.v);});
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+  document.addEventListener('keydown', e=>{
+    if(!document.getElementById('v-review').classList.contains('on')) return;
+    if(e.key==='ArrowRight') showP(ps+1); if(e.key==='ArrowLeft') showP(ps-1);
+  });
+
+  /* ---------- Skalierung ---------- */
+  function fit(){
+    const k = Math.min(1, (window.innerWidth-32)/1280);
+    $('#stage').style.transform = `scale(${k})`;
+    $('#wrap').style.height = (820*k+30)+'px';
+    if(document.getElementById('v-studio').classList.contains('on')) placeSel();
+  }
+  window.addEventListener('resize', fit); fit();
+
+  if(reduce) finalState(); else runLive();
+  if(!reduce){
+    const fmtN = {eur:v=>v.toFixed(2).replace('.',',')+' €', eur0:v=>Math.round(v)+' €', plus:v=>'+'+Math.round(v), int:v=>Math.round(v).toLocaleString('de-DE')};
+    document.querySelectorAll('.cnt').forEach(el=>{
+      const to=+el.dataset.to, f=fmtN[el.dataset.f], t0=performance.now(), dur=900;
+      const step=t=>{ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=f(to*e); if(p<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+})();
+</script>
+</body>
+</html>
